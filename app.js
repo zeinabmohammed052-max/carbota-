@@ -185,20 +185,25 @@ function connectRover(b) {
   if (!ip) return;
   roverBaseUrl = "http://" + ip;
   const v = document.getElementById("liveVideo");
-  v.src = roverBaseUrl + "/";
+  const streamUrl = "http://" + ip + ":81/stream";
+  v.src = streamUrl;
   hardwareOnline = true;
   document.getElementById("standbyOverlay").style.display = "none";
   v.style.display = "block";
   document.getElementById("statusBadge").className = "badge online";
-  document.getElementById("statusText").textContent = "Connected";
-  writeLog("Camera Bound -> " + v.src);
-  v.onerror = () => { writeLog("Camera Stream Interrupted."); };
+  document.getElementById("statusText").textContent = "Connected (Live)";
+  writeLog("Camera Stream Bound -> " + streamUrl);
+  v.onerror = () => {
+    writeLog("⚠️ Camera Stream Error! Check Wi-Fi: Carbota_Rover");
+  };
 }
 
 function dispatchCommand(p, b) {
   if (b) flashActiveBox(b);
   writeLog("TX -> /" + p);
-  if (hardwareOnline) fetch(roverBaseUrl + "/" + p).catch(() => {});
+  if (hardwareOnline) {
+    fetch(roverBaseUrl + "/" + p, { mode: "no-cors" }).catch(() => {});
+  }
 }
 
 function setupHoldControls() {
@@ -275,17 +280,19 @@ function resetSupplies(b) {
 
 function emergencyStop(btn) {
   if (btn) flashActiveBox(btn);
-  dispatchCommand("move?dir=stop");
-  dispatchCommand("spray?ms=0");
+  dispatchCommand("estop");
   if (currentMode === "auto") {
-    switchMode("manual", document.getElementById("tabManual"));
+    currentMode = "manual";
+    document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active-box"));
+    const manBtn = document.getElementById("tabManual");
+    if (manBtn) manBtn.classList.add("active-box");
   }
   document.querySelectorAll(".dir-btn").forEach(b => b.classList.remove("active-box"));
   const canvas = document.getElementById("roverSimCanvas");
   if (canvas && canvas.style.display === "block") {
     toggleRoverSim(false);
   }
-  writeLog("🛑 STOP: All motors, spray valves & auto-modes halted!");
+  writeLog("🛑 ESTOP: Motors, Relay & Auto-Mode halted!");
 }
 
 function calcFormula() {
@@ -402,7 +409,7 @@ function calcPHI() {
   const info = cropsData[crop] || cropsData.tomato;
   const totalLostDays = info.days * sprays;
   const soilSaved = (info.toxPerSpray * sprays).toFixed(1);
-    document.getElementById("phiChemDays").textContent = currentLang === "ar"
+  document.getElementById("phiChemDays").textContent = currentLang === "ar"
     ? `${info.days} يوم (${totalLostDays} يوم/سنة)`
     : `${info.days} Days (${totalLostDays} Days/Yr)`;
   document.getElementById("phiCarbotaDays").textContent = currentLang === "ar"
@@ -413,4 +420,3 @@ function calcPHI() {
     : `${soilSaved} Liters Saved`;
   document.getElementById("phiCropNote").innerHTML = info[currentLang];
 }
-
