@@ -59,12 +59,11 @@
     .swot-box.con { border-top: 4px solid var(--warn); }
     .swot-box ul { padding-inline-start: 20px; color: var(--muted); font-size: 0.9rem; }
     .swot-box li { margin-bottom: 6px; }
-        .bar-item { margin-bottom: 14px; }
+    .bar-item { margin-bottom: 14px; }
     .bar-top { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; font-weight: 600; }
     .track { background: var(--soft); height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
     .fill { height: 100%; display: flex; align-items: center; padding: 0 10px; color: #fff; font-size: 0.8rem; font-weight: 700; }
     .fill.red { background: #ef4444; }
-    .fill.gray { background: #64748b; }
     .fill.green { background: var(--green); }
     .doctor-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 22px; }
     .symptom-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 14px 0; }
@@ -92,8 +91,6 @@
     .standby-msg { max-width: 380px; z-index: 2; }
     .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--green); border-radius: 50%; margin: 0 auto 8px; animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .standby-msg h4 { margin-bottom: 4px; }
-    .standby-msg p { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
     .ip-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
     input[type="text"], input[type="number"] { background: var(--soft); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 8px; font-weight: 600; }
     .stat { background: var(--soft); padding: 10px; border-radius: 10px; border: 1px solid var(--border); }
@@ -112,7 +109,7 @@
     .console { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px; height: 130px; overflow-y: auto; font-family: monospace; font-size: 0.8rem; color: var(--muted); }
     .log-line { margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
     .qr-wrapper { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; box-shadow: var(--shadow); }
-    .qr-white { background: #fff; padding: 12px; border-radius: 14px; border: 2px solid var(--green-border); }
+    .qr-white { background: #fff; padding: 14px; border-radius: 14px; border: 2px solid var(--green-border); display: flex; align-items: center; justify-content: center; }
     .qr-text { max-width: 420px; }
     .qr-text h2 { color: var(--green); margin-bottom: 8px; }
     .qr-text p { color: var(--muted); margin-bottom: 12px; font-size: 0.9rem; }
@@ -126,7 +123,6 @@
     .gyro-bar { width: 46px; height: 100%; background: #10b981; border-radius: 4px; margin: 0 auto; transition: transform 0.25s ease, background 0.25s; }
     .gyro-box small { font-size: 0.7rem; font-family: monospace; color: #cbd5e1; }
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 48 48'><rect x='8' y='16' width='32' height='24' rx='8' fill='%23059669'/><circle cx='18' cy='28' r='3' fill='white'/><circle cx='30' cy='28' r='3' fill='white'/></svg>"/>
 </head>
 <body>
   <nav class="navbar">
@@ -172,6 +168,7 @@
         <div class="clean-card"><h3 data-en="💰 98.5% Cheaper" data-ar="💰 توفير 98.5%">💰 98.5% Cheaper</h3><p data-en="Prototype built for ~13,000 EGP vs. $18,000+ imported agricultural rovers." data-ar="تكلفة النموذج 13,000 جنيه مقارنة بأكثر من 18,000 دولار للروبوتات المستوردة.">Prototype built for ~13,000 EGP vs. $18,000+ imported agricultural rovers.</p></div>
       </div>
     </section>
+
     <section id="mechanism" class="tab-view">
       <div class="sec-title"><h2 data-en="⚙️ Electro-Pneumatic Working Mechanism" data-ar="⚙️ آلية العمل الكهروهوائية">⚙️ Electro-Pneumatic Working Mechanism</h2></div>
       <div class="mech-timeline">
@@ -180,7 +177,6 @@
         <div class="mech-step"><div class="step-num">03</div><div><h4 data-en="ESP32 & Solenoid Micro-Atomization" data-ar="التحكم الذكي والرذاذ الدقيق">ESP32 & Solenoid Micro-Atomization</h4><p data-en="ESP32 triggers a low-power solenoid valve and servo boom (0°–90°) to coat leaf undersides while enriching greenhouse photosynthesis." data-ar="يتحكم معالج ESP32 في صمام كهربائي وذراع متحرك لرش أسفل الأوراق بدقة مع تغذية النبات بغاز CO2.">ESP32 triggers a low-power solenoid valve and servo boom (0°–90°) to coat leaf undersides while enriching greenhouse photosynthesis.</p></div></div>
       </div>
     </section>
-
     <section id="analytics" class="tab-view">
       <div class="sec-title"><h2 data-en="📊 Interactive Field & ROI Calculator" data-ar="📊 حاسبة المساحة والعائد الاقتصادي">📊 Interactive Field & ROI Calculator</h2></div>
       <div class="sim-controls">
@@ -212,6 +208,7 @@
         </div>
       </div>
     </section>
+
     <section id="competitors" class="tab-view">
       <div class="sec-title"><h2 data-en="⚔️ Market & Technical Comparison" data-ar="⚔️ المقارنة التقنية والسوقية">⚔️ Market & Technical Comparison</h2></div>
       <div class="clean-card" style="overflow-x:auto;">
@@ -225,30 +222,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td data-en="Atomization Method" data-ar="طريقة الرش">Atomization Method</td>
-              <td class="highlight-col"><strong data-en="Regulated CO2 Pressure (0W Pump)" data-ar="ضغط CO2 منظم (بدون مضخة)">Regulated CO2 Pressure (0W Pump)</strong></td>
-              <td data-en="24V–48V Electric Pumps" data-ar="مضخات كهربائية 24-48 فولت">24V–48V Electric Pumps</td>
-              <td data-en="Manual Hand Lever / Gas" data-ar="ذراع يدوي أو بنزين">Manual Hand Lever / Gas</td>
-            </tr>
-            <tr>
-              <td data-en="Prototype Cost" data-ar="التكلفة">Prototype Cost</td>
-              <td class="highlight-col"><strong>~13,000 EGP ($260)</strong></td>
-              <td>$18,000 – $45,000</td>
-              <td>1,500 – 4,000 EGP</td>
-            </tr>
-            <tr>
-              <td data-en="Farmer Health Risk" data-ar="خطر على صحة المزارع">Farmer Health Risk</td>
-              <td class="highlight-col"><strong data-en="Zero (Remote + Organic)" data-ar="صفر (تحكم عن بعد + عضوي)">Zero (Remote + Organic)</strong></td>
-              <td data-en="Low (Remote)" data-ar="منخفض (تحكم عن بعد)">Low (Remote)</td>
-              <td data-en="High Toxic Inhalation" data-ar="عالي (استنشاق سموم)">High Toxic Inhalation</td>
-            </tr>
-            <tr>
-              <td data-en="Greenhouse Enrichment" data-ar="تغذية الصوبة">Greenhouse Enrichment</td>
-              <td class="highlight-col"><strong data-en="Releases Beneficial CO2" data-ar="يطلق غاز CO2 المفيد للنبات">Releases Beneficial CO2</strong></td>
-              <td data-en="None" data-ar="لا يوجد">None</td>
-              <td data-en="Exhaust Fumes (Gas)" data-ar="عوادم ضارة">Exhaust Fumes (Gas)</td>
-            </tr>
+            <tr><td data-en="Atomization Method" data-ar="طريقة الرش">Atomization Method</td><td class="highlight-col"><strong data-en="Regulated CO2 Pressure (0W Pump)" data-ar="ضغط CO2 منظم (بدون مضخة)">Regulated CO2 Pressure (0W Pump)</strong></td><td data-en="24V–48V Electric Pumps" data-ar="مضخات كهربائية 24-48 فولت">24V–48V Electric Pumps</td><td data-en="Manual Hand Lever / Gas" data-ar="ذراع يدوي أو بنزين">Manual Hand Lever / Gas</td></tr>
+            <tr><td data-en="Prototype Cost" data-ar="التكلفة">Prototype Cost</td><td class="highlight-col"><strong>~13,000 EGP ($260)</strong></td><td>$18,000 – $45,000</td><td>1,500 – 4,000 EGP</td></tr>
+            <tr><td data-en="Farmer Health Risk" data-ar="خطر على صحة المزارع">Farmer Health Risk</td><td class="highlight-col"><strong data-en="Zero (Remote + Organic)" data-ar="صفر (تحكم عن بعد + عضوي)">Zero (Remote + Organic)</strong></td><td data-en="Low (Remote)" data-ar="منخفض (تحكم عن بعد)">Low (Remote)</td><td data-en="High Toxic Inhalation" data-ar="عالي (استنشاق سموم)">High Toxic Inhalation</td></tr>
+            <tr><td data-en="Greenhouse Enrichment" data-ar="تغذية الصوبة">Greenhouse Enrichment</td><td class="highlight-col"><strong data-en="Releases Beneficial CO2" data-ar="يطلق غاز CO2 المفيد للنبات">Releases Beneficial CO2</strong></td><td data-en="None" data-ar="لا يوجد">None</td><td data-en="Exhaust Fumes (Gas)" data-ar="عوادم ضارة">Exhaust Fumes (Gas)</td></tr>
           </tbody>
         </table>
       </div>
@@ -284,6 +261,7 @@
           <strong>Diagnosis: Aphids (حشرة المنّ)</strong><br>• <strong>Recipe:</strong> 0.5% Neem Oil + 1.0% Potassium Soap.<br>• <strong>Carbota Setting:</strong> Servo Boom 20°–65° to coat undersides of young shoots.
         </div>
       </div>
+
       <div class="doctor-box">
         <h3 style="color: var(--green); margin-bottom: 8px;" data-en="🌾 Pre-Harvest Interval (PHI) & Crop Safety Calculator" data-ar="🌾 حاسبة فترة الأمان للحصاد (PHI) وتأثير المحاصيل">🌾 Pre-Harvest Interval (PHI) & Crop Safety Calculator</h3>
         <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;" data-en="Select a greenhouse crop and annual sprays to compare chemical waiting periods vs. Carbota's 0-Day organic safety." data-ar="اختر محصول الصوبة وعدد الرشات السنوية لمقارنة فترة انتظار السموم الكيميائية مقابل أمان كاربوتا الفوري (0 يوم).">Select a greenhouse crop and annual sprays to compare chemical waiting periods vs. Carbota's 0-Day organic safety.</p>
@@ -323,7 +301,6 @@
         <span data-en=" Operate Carbota during Dawn Patrol (5:00–7:30 AM) or Dusk when temperatures drop below 32°C to prevent Neem Oil leaf-burn and maximize stomatal CO2 absorption." data-ar=" يُنصح بتشغيل كاربوتا فجراً (5:00–7:30 صباحاً) أو عند الغروب عندما تنخفض الحرارة عن 32 درجة مئوية لمنع احتراق الأوراق بزيت النيم وزيادة امتصاص النبات لغاز CO2."> Operate Carbota during Dawn Patrol (5:00–7:30 AM) or Dusk when temperatures drop below 32°C to prevent Neem Oil leaf-burn and maximize stomatal CO2 absorption.</span>
       </div>
     </section>
-
     <section id="future" class="tab-view">
       <div class="sec-title"><h2 data-en="🚀 Engineering Roadmap & Future Upgrades" data-ar="🚀 خطة التطوير الهندسي والمستقبل">🚀 Engineering Roadmap & Future Upgrades</h2></div>
       <div class="grid-3" style="text-align:start;">
@@ -363,7 +340,7 @@
             <div class="standby-msg" id="standbyOverlay">
               <div class="spinner"></div>
               <h4 data-en="Awaiting ESP32-CAM IP" data-ar="في انتظار عنوان ESP32-CAM">Awaiting ESP32-CAM IP</h4>
-              <p data-en="Enter your rover local IP address or launch the 2D interactive simulation above." data-ar="أدخل عنوان IP الخاص بالروبوت أو شغّل المحاكاة التفاعلية ثنائية الأبعاد بالأعلى.">Enter your rover local IP address or launch the 2D interactive simulation above.</p>
+              <p data-en="Connect to Wi-Fi (Carbota_Rover) then click Connect, or launch the 2D simulation." data-ar="اتصل بشبكة الواي فاي (Carbota_Rover) ثم اضغط اتصال، أو شغّل المحاكاة الحية.">Connect to Wi-Fi (Carbota_Rover) then click Connect, or launch the 2D simulation.</p>
               <div class="ip-row">
                 <input type="text" id="roverIp" value="192.168.4.1" placeholder="192.168.4.1"/>
                 <button class="btn-solid" onclick="connectRover(this)" data-en="Connect" data-ar="اتصال">Connect</button>
@@ -386,7 +363,6 @@
 
           <div class="console" id="consoleLog"></div>
         </div>
-
         <div class="clean-card">
           <div class="mode-bar">
             <button id="tabManual" class="mode-btn active-box" onclick="switchMode('manual', this)" data-en="🕹️ Manual Drive" data-ar="🕹️ قيادة يدوية">🕹️ Manual Drive</button>
@@ -438,10 +414,7 @@
 
     <section id="poster-qr" class="tab-view">
       <div class="qr-wrapper">
-                 <div class="qr-white">
-          <img src="qr.png" alt="Carbota QR Code" width="200" height="200"/>
-        </div>
-        </div>
+        <div class="qr-white" id="qrCanvasContainer" style="width:228px; height:228px;"></div>
         <div class="qr-text">
           <h2 data-en="📱 Scan to Control & Explore Carbota" data-ar="📱 امسح الكود لتجربة نظام كاربوتا">📱 Scan to Control & Explore Carbota</h2>
           <p data-en="Judges and visitors can scan this QR code on the project poster to test the live ROI calculator, Plant Doctor, and 2D Rover Simulation directly on their phones." data-ar="يمكن للجنة التحكيم والزوار مسح رمز QR الموجود على البوستر لتجربة حاسبة الأرباح، طبيب النبات، والمحاكاة الحية مباشرة على هواتفهم.">Judges and visitors can scan this QR code on the project poster to test the live ROI calculator, Plant Doctor, and 2D Rover Simulation directly on their phones.</p>
@@ -451,8 +424,22 @@
     </section>
   </main>
 
-   </main>
-
-  <script src="./app.js?v=5"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="app.js?v=7"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function() {
+      var qBox = document.getElementById("qrCanvasContainer");
+      if (qBox && typeof QRCode !== "undefined") {
+        qBox.innerHTML = "";
+        new QRCode(qBox, {
+          text: "https://github.io",
+          width: 200,
+          height: 200,
+          colorDark: "#059669",
+          colorLight: "#ffffff"
+        });
+      }
+    });
+  </script>
 </body>
 </html>
