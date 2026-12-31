@@ -4,14 +4,19 @@ let hardwareOnline = false,
     currentLang = "en",
     burstsLeft = 160,
     tankLeft = 300,
-    simAnimId = null;
+    simAnimId = null,
+    voiceModeActive = false,
+    nightVisionOn = false;
 
 window.addEventListener("DOMContentLoaded", () => {
   writeLog("Carbota Smart Hub Ready.");
   setupHoldControls();
   setupKeyboardControls();
+  setupVoiceReader();
   runDataSim();
   calcROI();
+  calcPHI();
+  startGyroTelemetry();
 });
 
 function openTab(tabId, btnEl) {
@@ -74,6 +79,7 @@ function diagnosePest(type, btnEl) {
   };
   document.getElementById("rxOutput").innerHTML = data[type] || data.aphids;
 }
+
 function toggleRoverSim(show) {
   const canvas = document.getElementById("roverSimCanvas"),
         exitBtn = document.getElementById("simExitBtn");
@@ -173,15 +179,12 @@ function writeLog(t) {
   d.textContent = `[${new Date().toLocaleTimeString()}] ${t}`;
   c.prepend(d);
 }
-
-// --- ربط الكاميرا المباشرة على بورت 80 ---
 function connectRover(b) {
   flashActiveBox(b);
   const ip = document.getElementById("roverIp").value.trim();
   if (!ip) return;
   roverBaseUrl = "http://" + ip;
   const v = document.getElementById("liveVideo");
-
   v.src = roverBaseUrl + "/";
   hardwareOnline = true;
   document.getElementById("standbyOverlay").style.display = "none";
@@ -189,10 +192,7 @@ function connectRover(b) {
   document.getElementById("statusBadge").className = "badge online";
   document.getElementById("statusText").textContent = "Connected";
   writeLog("Camera Bound -> " + v.src);
-
-  v.onerror = () => {
-    writeLog("Camera Stream Interrupted.");
-  };
+  v.onerror = () => { writeLog("Camera Stream Interrupted."); };
 }
 
 function dispatchCommand(p, b) {
@@ -275,28 +275,18 @@ function resetSupplies(b) {
 
 function emergencyStop(btn) {
   if (btn) flashActiveBox(btn);
-  
-  // 1. إرسال أمر إيقاف الحركة وإغلاق صمام الرش فوراً للهاردوير
   dispatchCommand("move?dir=stop");
   dispatchCommand("spray?ms=0");
-  
-  // 2. إذا كان الروبوت في الوضع الذاتي، أعده للوضع اليدوي فوراً
   if (currentMode === "auto") {
     switchMode("manual", document.getElementById("tabManual"));
   }
-  
-  // 3. إزالة التحديد عن أي زر حركة نشط
   document.querySelectorAll(".dir-btn").forEach(b => b.classList.remove("active-box"));
-  
-  // 4. إيقاف المحاكاة ثنائية الأبعاد إذا كانت تعمل
   const canvas = document.getElementById("roverSimCanvas");
   if (canvas && canvas.style.display === "block") {
     toggleRoverSim(false);
   }
-
   writeLog("🛑 STOP: All motors, spray valves & auto-modes halted!");
 }
-
 
 function calcFormula() {
   const v = Math.max(10, parseFloat(document.getElementById("mixVol").value) || 300);
@@ -312,6 +302,7 @@ function toggleLang(btn) {
   document.querySelectorAll("[data-en]").forEach(el => {
     el.textContent = el.getAttribute("data-" + currentLang);
   });
+  calcPHI();
 }
 
 function toggleTheme(btn) {
@@ -320,11 +311,106 @@ function toggleTheme(btn) {
   btn.textContent = isDark ? (currentLang === "ar" ? "☀️ نهاري" : "☀️ Light") : (currentLang === "ar" ? "🌙 ليلي" : "🌙 Dark");
 }
 
-function toggleBlindMode(btn) {
-  flashActiveBox(btn);
-  if ("speechSynthesis" in window) {
-    const msg = new SpeechSynthesisUtterance(currentLang === "ar" ? "مرحباً بك في نظام كاربوتا الذكي" : "Welcome to Carbota Smart Greenhouse Rover System");
-    msg.lang = currentLang === "ar" ? "ar-EG" : "en-US";
-    window.speechSynthesis.speak(msg);
+function speakText(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  window.speechSynthesis.cancel();
+  const cleanText = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").trim();
+  const msg = new SpeechSynthesisUtterance(cleanText);
+  msg.lang = currentLang === "ar" ? "ar-EG" : "en-US";
+  msg.rate = 1.0;
+  window.speechSynthesis.speak(msg);
+}
+
+function toggleVoiceMode(btn) {
+  voiceModeActive = !voiceModeActive;
+  btn.classList.toggle("active-box", voiceModeActive);
+  btn.setAttribute("data-en", voiceModeActive ? "🔊 Voice Mode: ON" : "🔊 Voice Mode");
+  btn.setAttribute("data-ar", voiceModeActive ? "🔊 الوضع الصوتي: مفعّل" : "🔊 الوضع الصوتي");
+  btn.textContent = btn.getAttribute("data-" + currentLang);
+  if (voiceModeActive) {
+    speakText(currentLang === "ar" ? "تم تفعيل الوضع الصوتي، اضغط على أي زر أو نص لقراءته" : "Voice Mode enabled. Click any button or text to read it aloud.");
+  } else {
+    window.speechSynthesis.cancel();
+    document.querySelectorAll(".voice-highlight").forEach(el => el.classList.remove("voice-highlight"));
   }
 }
+
+function setupVoiceReader() {
+  document.addEventListener("click", (e) => {
+    if (!voiceModeActive) return;
+    if (e.target.closest("#voiceBtn")) return;
+    const target = e.target.closest("button, h1, h2, h3, h4, p, li, .stat, .sdg-card, .rx-result, td, th");
+    if (!target) return;
+    document.querySelectorAll(".voice-highlight").forEach(el => el.classList.remove("voice-highlight"));
+    target.classList.add("voice-highlight");
+    speakText(target.innerText || target.textContent);
+  }, true);
+}
+
+function toggleNightVision(btn) {
+  nightVisionOn = !nightVisionOn;
+  const vp = document.querySelector(".viewport");
+  if (vp) vp.classList.toggle("night-vision", nightVisionOn);
+  btn.classList.toggle("active-box", nightVisionOn);
+  btn.setAttribute("data-en", nightVisionOn ? "🟢 Night Vision: ON" : "🟢 Night Vision: OFF");
+  btn.setAttribute("data-ar", nightVisionOn ? "🟢 الرؤية الليلية: مفعّل" : "🟢 الرؤية الليلية: مغلق");
+  btn.textContent = btn.getAttribute("data-" + currentLang);
+  writeLog(nightVisionOn ? "Night Vision Filter Enabled (Low-Light Mode)." : "Night Vision Filter Disabled.");
+}
+
+function startGyroTelemetry() {
+  setInterval(() => {
+    const bar = document.getElementById("gyroBar");
+    const txt = document.getElementById("gyroText");
+    if (!bar || !txt) return;
+    const pitch = (Math.random() * 4 - 2).toFixed(1);
+    const roll = (Math.random() * 6 - 3).toFixed(1);
+    const isWarning = Math.abs(roll) > 2.5;
+    bar.style.transform = `translateX(${roll * 6}px) rotate(${roll * 2}deg)`;
+    bar.style.background = isWarning ? "#f59e0b" : "#10b981";
+    txt.textContent = `Pitch: ${pitch}° | Roll: ${roll}° (${isWarning ? "Uneven Soil" : "Stable"})`;
+  }, 1500);
+}
+
+function calcPHI() {
+  const cropEl = document.getElementById("phiCrop");
+  if (!cropEl) return;
+  const crop = cropEl.value;
+  const sprays = Math.max(1, parseInt(document.getElementById("phiSprays").value) || 12);
+  const cropsData = {
+    tomato: {
+      days: 14, toxPerSpray: 1.5,
+      en: "<strong>Tomatoes Analysis:</strong> Chemical insecticides require a strict 14-day waiting period before harvest to avoid nerve-agent residues. Carbota's Neem + K-Soap formula leaves zero toxic residue—fruits can be washed and harvested the same hour.",
+      ar: "<strong>تحليل الطماطم:</strong> تتطلب المبيدات الكيميائية فترة انتظار 14 يوماً قبل الجمع لتجنب متبقيات السموم. تركيبة كاربوتا (زيت النيم وصابون البوتاسيوم) آمنة 100% وتسمح بالحصاد في نفس اليوم."
+    },
+    cucumber: {
+      days: 7, toxPerSpray: 1.2,
+      en: "<strong>Cucumbers Analysis:</strong> Because cucumbers grow and are harvested every 2–3 days, a 7-day chemical PHI causes massive crop loss. Carbota allows continuous daily harvesting with zero chemical delay.",
+      ar: "<strong>تحليل الخيار:</strong> لأن الخيار يُجمع كل يومين، فإن فترة الأمان الكيميائية (7 أيام) تسبب خسارة المحصول. كاربوتا يتيح الجمع اليومي المستمر دون أي توقف."
+    },
+    pepper: {
+      days: 10, toxPerSpray: 1.4,
+      en: "<strong>Bell Peppers Analysis:</strong> Export-grade peppers fail lab tests if chemical residues exceed limits. Carbota's 0-Day PHI guarantees 100% export-ready organic compliance.",
+      ar: "<strong>تحليل الفلفل الألوان:</strong> الفلفل الموجه للتصدير يُرفض معملياً بسبب متبقيات المبيدات. فترة أمان كاربوتا (0 يوم) تضمن مطابقة المحصول لمواصفات التصدير العضوي."
+    },
+    strawberry: {
+      days: 15, toxPerSpray: 1.8,
+      en: "<strong>Strawberries Analysis:</strong> Porous fruits absorb toxic sprays deeply. Carbota protects delicate berries from Spider Mites with 0-day waiting time and zero soil contamination.",
+      ar: "<strong>تحليل الفراولة:</strong> الثمار المسامية تمتص المبيدات الكيميائية بعمق. كاربوتا يحمي الفراولة من العنكبوت الأحمر بفترة أمان 0 يوم ودون تلويث التربة."
+    }
+  };
+  const info = cropsData[crop] || cropsData.tomato;
+  const totalLostDays = info.days * sprays;
+  const soilSaved = (info.toxPerSpray * sprays).toFixed(1);
+    document.getElementById("phiChemDays").textContent = currentLang === "ar"
+    ? `${info.days} يوم (${totalLostDays} يوم/سنة)`
+    : `${info.days} Days (${totalLostDays} Days/Yr)`;
+  document.getElementById("phiCarbotaDays").textContent = currentLang === "ar"
+    ? "0 يوم (حصاد فوري)"
+    : "0 Days (Immediate)";
+  document.getElementById("phiSoilSaved").textContent = currentLang === "ar"
+    ? `${soilSaved} لتر سموم مُنعت`
+    : `${soilSaved} Liters Saved`;
+  document.getElementById("phiCropNote").innerHTML = info[currentLang];
+}
+
