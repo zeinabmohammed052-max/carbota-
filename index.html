@@ -1,3 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carbota | Smart Greenhouse Rover</title>
+  <link rel="stylesheet" href="./style.css?v=3"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 48 48'><rect x='8' y='16' width='32' height='24' rx='8' fill='%23059669'/><circle cx='18' cy='28' r='3' fill='white'/><circle cx='30' cy='28' r='3' fill='white'/></svg>"/>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <svg viewBox="0 0 48 48" width="38" height="38"><rect x="8" y="16" width="32" height="24" rx="8" fill="#059669"/><circle cx="18" cy="28" r="3.5" fill="#fff"/><circle cx="30" cy="28" r="3.5" fill="#fff"/></svg>
+      <div><strong>CARBOTA</strong><small data-en="Agri-Pneumatic Robotics" data-ar="روبوتات الزراعة الهوائية">Agri-Pneumatic Robotics</small></div>
+    </div>
+    <div class="nav-tabs" id="mainNav">
+      <button class="nav-btn active-box" onclick="openTab('overview', this)" data-en="Overview" data-ar="نظرة عامة">Overview</button>
+      <button class="nav-btn" onclick="openTab('mechanism', this)" data-en="Mechanism" data-ar="الميكانيزم">Mechanism</button>
+      <button class="nav-btn" onclick="openTab('analytics', this)" data-en="📊 Data & ROI" data-ar="📊 البيانات والأرباح">📊 Data & ROI</button>
+      <button class="nav-btn" onclick="openTab('competitors', this)" data-en="Competitors" data-ar="المنافسون">Competitors</button>
+      <button class="nav-btn" onclick="openTab('eco-doctor', this)" data-en="🌿 Eco & Doctor" data-ar="🌿 العيادة والبيئة">🌿 Eco & Doctor</button>
+      <button class="nav-btn" onclick="openTab('future', this)" data-en="🚀 Future" data-ar="🚀 المستقبل">🚀 Future</button>
+      <button class="nav-btn" onclick="openTab('remote', this)" data-en="🎮 Remote" data-ar="🎮 الريموت">🎮 Remote</button>
+      <button class="nav-btn" onclick="openTab('poster-qr', this)" data-en="QR" data-ar="كود QR">QR</button>
+    </div>
+    <div class="nav-actions">
+      <button onclick="toggleVoiceMode(this)" id="voiceBtn" data-en="🔊 Voice Mode" data-ar="🔊 الوضع الصوتي">🔊 Voice Mode</button>
+      <button onclick="toggleLang(this)" id="langBtn">عربي</button>
+      <button onclick="toggleTheme(this)" id="themeBtn" data-en="🌙 Dark" data-ar="🌙 ليلي">🌙 Dark</button>
+    </div>
+  </nav>
+
+  <main class="app-container">
+    <section id="overview" class="tab-view active-view">
+      <div class="hero-split">
+        <div class="hero-text">
+          <span class="pill" data-en="🏆 Sustainable Greenhouse Robotics" data-ar="🏆 ابتكار روبوتات الصوب المستدامة">🏆 Sustainable Greenhouse Robotics</span>
+          <h1 data-en="Carbota: CO2-Driven Autonomous Mini-Robot" data-ar="كاربوتا: روبوت مصغر يعمل بالدفع الهوائي لغاز CO2">Carbota: CO2-Driven Autonomous Mini-Robot</h1>
+          <p data-en="Replacing 24W–80W electric pumps with regulated CO2 pressure to atomize organic Neem Oil & Potassium Soap inside greenhouses." data-ar="استبدال المضخات الكهربائية بضغط غاز ثاني أكسيد الكربون المنظم لرش زيت النيم وصابون البوتاسيوم العضوي داخل الصوب الزراعية.">Replacing 24W–80W electric pumps with regulated CO2 pressure to atomize organic Neem Oil & Potassium Soap inside greenhouses.</p>
+          <div class="hero-actions">
+            <button class="btn-solid" onclick="openTab('analytics', document.querySelectorAll('.nav-btn'))" data-en="📊 Data & ROI" data-ar="📊 البيانات والأرباح">📊 Data & ROI</button>
+            <button class="btn-soft" onclick="openTab('remote', document.querySelectorAll('.nav-btn'))" data-en="🎮 Live Remote" data-ar="🎮 الريموت المباشر">🎮 Live Remote</button>
+          </div>
+        </div>
+        <div class="hero-img-box"><img src="robot.png" alt="Carbota 3D Rover"/></div>
+      </div>
+      <div class="grid-4">
+        <div class="clean-card"><h3 data-en="⚡ -60.9% Power" data-ar="⚡ توفير 60.9% طاقة">⚡ -60.9% Power</h3><p data-en="Large-scale pneumatic spraying cuts battery draw by more than half." data-ar="الرش بالضغط الهوائي يقلل استهلاك البطارية لأكثر من النصف.">Large-scale pneumatic spraying cuts battery draw by more than half.</p></div>
+        <div class="clean-card"><h3 data-en="🔋 +155.6% Runtime" data-ar="🔋 بطارية +155.6%">🔋 +155.6% Runtime</h3><p data-en="Extended field operation per charge without high-wattage liquid pumps." data-ar="فترة تشغيل أطول في الصوبة لكل شحنة بدون مضخات سوائل عالية الاستهلاك.">Extended field operation per charge without high-wattage liquid pumps.</p></div>
+        <div class="clean-card"><h3 data-en="📐 1 Feddan Area" data-ar="📐 تغطية فدان">📐 1 Feddan Area</h3><p data-en="2L CO2 cylinder atomizes up to 189L of bio-pesticide covering 4,200 m²." data-ar="أسطوانة CO2 سعة 2 لتر ترش حتى 189 لتر مبيد حيوي وتغطي 4200 متر مربع.">2L CO2 cylinder atomizes up to 189L of bio-pesticide covering 4,200 m².</p></div>
+        <div class="clean-card"><h3 data-en="💰 98.5% Cheaper" data-ar="💰 توفير 98.5%">💰 98.5% Cheaper</h3><p data-en="Prototype built for ~13,000 EGP vs. $18,000+ imported agricultural rovers." data-ar="تكلفة النموذج 13,000 جنيه مقارنة بأكثر من 18,000 دولار للروبوتات المستوردة.">Prototype built for ~13,000 EGP vs. $18,000+ imported agricultural rovers.</p></div>
+      </div>
+    </section>
+    <section id="mechanism" class="tab-view">
+      <div class="sec-title"><h2 data-en="⚙️ Electro-Pneumatic Working Mechanism" data-ar="⚙️ آلية العمل الكهروهوائية">⚙️ Electro-Pneumatic Working Mechanism</h2></div>
+      <div class="mech-timeline">
+        <div class="mech-step"><div class="step-num">01</div><div><h4 data-en="Pressurized CO2 Storage & Regulation" data-ar="تخزين وتنظيم ضغط غاز CO2">Pressurized CO2 Storage & Regulation</h4><p data-en="Compressed food-grade CO2 passes through a precision pressure regulator set to a safe 2.0 Bar operating pressure." data-ar="يمر غاز ثاني أكسيد الكربون المضغوط عبر منظم ضغط دقيق مضبوط عند 2.0 بار لضمان الأمان والكفاءة.">Compressed food-grade CO2 passes through a precision pressure regulator set to a safe 2.0 Bar operating pressure.</p></div></div>
+        <div class="mech-step"><div class="step-num">02</div><div><h4 data-en="Zero-Pump Headspace Displacement" data-ar="الإزاحة الهوائية بدون مضخة">Zero-Pump Headspace Displacement</h4><p data-en="Regulated CO2 enters the top of the sealed bio-pesticide tank, pushing the Neem & Potassium Soap mixture smoothly without electric motor friction." data-ar="يدخل الغاز أعلى خزان المبيد المحكم ليدفع خليط النيم وصابون البوتاسيوم بسلاسة دون أي مضخة كهربائية.">Regulated CO2 enters the top of the sealed bio-pesticide tank, pushing the Neem & Potassium Soap mixture smoothly without electric motor friction.</p></div></div>
+        <div class="mech-step"><div class="step-num">03</div><div><h4 data-en="ESP32 & Solenoid Micro-Atomization" data-ar="التحكم الذكي والرذاذ الدقيق">ESP32 & Solenoid Micro-Atomization</h4><p data-en="ESP32 triggers a low-power solenoid valve and servo boom (0°–90°) to coat leaf undersides while enriching greenhouse photosynthesis." data-ar="يتحكم معالج ESP32 في صمام كهربائي وذراع متحرك لرش أسفل الأوراق بدقة مع تغذية النبات بغاز CO2.">ESP32 triggers a low-power solenoid valve and servo boom (0°–90°) to coat leaf undersides while enriching greenhouse photosynthesis.</p></div></div>
+      </div>
+    </section>
+
+    <section id="analytics" class="tab-view">
+      <div class="sec-title"><h2 data-en="📊 Interactive Field & ROI Calculator" data-ar="📊 حاسبة المساحة والعائد الاقتصادي">📊 Interactive Field & ROI Calculator</h2></div>
+      <div class="sim-controls">
+        <div class="sim-field"><label data-en="Greenhouse Area (m²)" data-ar="مساحة الصوبة (م²)">Greenhouse Area (m²)</label><input type="number" id="simArea" value="4200" min="10" oninput="runDataSim()"/></div>
+        <div class="sim-field"><label data-en="Cylinder Scale" data-ar="حجم الأسطوانة">Cylinder Scale</label><select id="simScale" onchange="runDataSim()"><option value="large">Large Farm (2L CO2)</option><option value="mini">Mini Prototype (16g CO2)</option></select></div>
+        <div class="sim-field"><label data-en="Spraying Mode" data-ar="وضع الرش">Spraying Mode</label><select id="simSprayMode" onchange="runDataSim()"><option value="targeted">AI Targeted (-55% Vol)</option><option value="full">Full Row Coverage</option></select></div>
+      </div>
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="stat"><span data-en="Bio-Pesticide Needed" data-ar="كمية المبيد الحيوي">Bio-Pesticide Needed</span><strong id="resLitres">85.1 L</strong></div>
+        <div class="stat"><span data-en="CO2 Consumed" data-ar="استهلاك غاز CO2">CO2 Consumed</span><strong id="resCo2">473 g</strong></div>
+        <div class="stat"><span data-en="Carbota Spray Cost" data-ar="تكلفة الرش بكاربوتا">Carbota Spray Cost</span><strong id="resCost">221 EGP</strong></div>
+        <div class="stat"><span data-en="Operation Time" data-ar="زمن التنفيذ">Operation Time</span><strong id="resTime">5.6 Hrs</strong></div>
+      </div>
+      <div class="clean-card" style="margin-bottom:18px;">
+        <h3 data-en="Cost Comparison vs. Chemical Sprayers" data-ar="مقارنة التكلفة مع الرش الكيميائي التقليدي">Cost Comparison vs. Chemical Sprayers</h3>
+        <div class="bar-item"><div class="bar-top"><span>Traditional Chemical Spraying</span><span id="lblRivalCost">1,806 EGP</span></div><div class="track"><div class="fill red" style="width:100%;">100% Baseline</div></div></div>
+        <div class="bar-item"><div class="bar-top"><span>Carbota Pneumatic Bio-Spray</span><span id="lblCarbotaCost">221 EGP</span></div><div class="track"><div class="fill green" id="barCarbotaCost" style="width:12%;">Carbota</div></div></div>
+      </div>
+      <div class="clean-card">
         <h3 data-en="💰 Farmer ROI Payback Calculator" data-ar="💰 حاسبة استرداد رأس المال والأرباح">💰 Farmer ROI Payback Calculator</h3>
         <div class="sim-controls" style="margin-bottom:10px; padding:12px;">
           <div class="sim-field"><label data-en="Farm Size (Feddans)" data-ar="مساحة المزرعة (فدان)">Farm Size (Feddans)</label><input type="number" id="roiFeddans" value="2" min="1" oninput="calcROI()"/></div>
@@ -10,8 +91,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 4. COMPETITORS -->
     <section id="competitors" class="tab-view">
       <div class="sec-title"><h2 data-en="⚔️ Market & Technical Comparison" data-ar="⚔️ المقارنة التقنية والسوقية">⚔️ Market & Technical Comparison</h2></div>
       <div class="clean-card" style="overflow-x:auto;">
@@ -70,6 +149,88 @@
         </div>
       </div>
     </section>
+
+    <section id="eco-doctor" class="tab-view">
+      <div class="doctor-box">
+        <h2 style="color:var(--green); margin-bottom:8px;" data-en="🌿 Smart Organic Plant Doctor" data-ar="🌿 طبيب النبات العضوي الذكي">🌿 Smart Organic Plant Doctor</h2>
+        <p style="color:var(--muted); font-size:0.92rem;" data-en="Select visible greenhouse leaf symptoms to calculate exact bio-pesticide dosage & servo spray angle:" data-ar="اختر أعراض الإصابة الظاهرة على أوراق النبات لتحديد جرعة المبيد الحيوي وزاوية الرش بدقة:">Select visible greenhouse leaf symptoms to calculate exact bio-pesticide dosage & servo spray angle:</p>
+        <div class="symptom-btns">
+          <button class="sym-btn active-box" onclick="diagnosePest('aphids', this)" data-en="🐛 Curled Leaves & Sticky Honeydew (Aphids)" data-ar="🐛 تجعد الأوراق وندوة عسلية (حشرة المنّ)">🐛 Curled Leaves & Sticky Honeydew (Aphids)</button>
+          <button class="sym-btn" onclick="diagnosePest('whitefly', this)" data-en="🪰 Tiny White Insects Under Leaves (Whitefly)" data-ar="🪰 حشرات بيضاء صغيرة أسفل الورقة (الذبابة البيضاء)">🪰 Tiny White Insects Under Leaves (Whitefly)</button>
+          <button class="sym-btn" onclick="diagnosePest('mites', this)" data-en="🕸️ Yellow Specks & Fine Webbing (Spider Mites)" data-ar="🕸️ بقع صفراء وخيوط دقيقة (العنكبوت الأحمر)">🕸️ Yellow Specks & Fine Webbing (Spider Mites)</button>
+        </div>
+        <div class="rx-result" id="rxOutput">
+          <strong>Diagnosis: Aphids (حشرة المنّ)</strong><br>• <strong>Recipe:</strong> 0.5% Neem Oil + 1.0% Potassium Soap.<br>• <strong>Carbota Setting:</strong> Servo Boom 20°–65° to coat undersides of young shoots.
+        </div>
+      </div>
+      <div class="doctor-box">
+        <h3 style="color: var(--green); margin-bottom: 8px;" data-en="🌾 Pre-Harvest Interval (PHI) & Crop Safety Calculator" data-ar="🌾 حاسبة فترة الأمان للحصاد (PHI) وتأثير المحاصيل">🌾 Pre-Harvest Interval (PHI) & Crop Safety Calculator</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 14px;" data-en="Select a greenhouse crop and annual sprays to compare chemical waiting periods vs. Carbota's 0-Day organic safety." data-ar="اختر محصول الصوبة وعدد الرشات السنوية لمقارنة فترة انتظار السموم الكيميائية مقابل أمان كاربوتا الفوري (0 يوم).">Select a greenhouse crop and annual sprays to compare chemical waiting periods vs. Carbota's 0-Day organic safety.</p>
+        <div class="sim-controls" style="margin-bottom: 14px;">
+          <div class="sim-field">
+            <label data-en="Greenhouse Crop" data-ar="نوع المحصول">Greenhouse Crop</label>
+            <select id="phiCrop" onchange="calcPHI()">
+              <option value="tomato">Tomatoes (طماطم)</option>
+              <option value="cucumber">Cucumbers (خيار)</option>
+              <option value="pepper">Bell Peppers (فلفل ألوان)</option>
+              <option value="strawberry">Strawberries (فراولة)</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label data-en="Sprays per Season" data-ar="عدد الرشات بالموسم">Sprays per Season</label>
+            <input type="number" id="phiSprays" value="12" min="1" max="50" oninput="calcPHI()" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="stat"><span data-en="Chemical Wait Time" data-ar="انتظار المبيد الكيميائي">Chemical Wait Time</span><strong id="phiChemDays" style="color: var(--red);">14 Days (168 Days/Yr)</strong></div>
+          <div class="stat" style="border-color: var(--green-border); background: var(--green-light);"><span data-en="Carbota Safe Harvest" data-ar="حصاد كاربوتا الآمن">Carbota Safe Harvest</span><strong id="phiCarbotaDays">0 Days (Immediate)</strong></div>
+          <div class="stat"><span data-en="Toxic Soil Load Prevented" data-ar="السموم الممنوعة عن التربة">Toxic Soil Load Prevented</span><strong id="phiSoilSaved">18.0 Liters Saved</strong></div>
+        </div>
+        <div id="phiCropNote" class="rx-result" style="margin-top: 12px;">
+          <strong>Tomatoes Analysis:</strong> Chemical insecticides require a strict 14-day waiting period before harvest to avoid nerve-agent residues. Carbota's Neem + K-Soap formula leaves zero toxic residue—fruits can be washed and harvested the same hour.
+        </div>
+      </div>
+
+      <div class="sdg-grid">
+        <div class="sdg-card"><span class="sdg-num">SDG 7 • Clean Energy</span><h4 data-en="60.9% Power Reduction" data-ar="خفض الطاقة بنسبة 60.9%">60.9% Power Reduction</h4><p data-en="Pneumatic CO2 propulsion eliminates energy-hungry electric liquid pumps." data-ar="الدفع الهوائي بـ CO2 يلغي مضخات السوائل الكهربائية عالية الاستهلاك.">Pneumatic CO2 propulsion eliminates energy-hungry electric liquid pumps.</p></div>
+        <div class="sdg-card"><span class="sdg-num">SDG 2 & 12 • Zero Hunger</span><h4 data-en="100% Organic Residue-Free" data-ar="زراعة عضوية خالية من السموم">100% Organic Residue-Free</h4><p data-en="Neem Oil & Potassium Soap protect crops and soil microbes safely." data-ar="زيت النيم وصابون البوتاسيوم يحميان المحصول والتربة بأمان تام.">Neem Oil & Potassium Soap protect crops and soil microbes safely.</p></div>
+        <div class="sdg-card"><span class="sdg-num">SDG 13 • Climate Action</span><h4 data-en="CO2 Valorization" data-ar="إعادة توظيف غاز CO2">CO2 Valorization</h4><p data-en="Captured CO2 drives spraying then enriches greenhouse plant growth." data-ar="يُستخدم الغاز في الرش ثم يغذي النباتات داخل الصوبة لتعزيز النمو.">Captured CO2 drives spraying then enriches greenhouse plant growth.</p></div>
+      </div>
+
+      <div class="climate-alert">
+        <strong data-en="☀️ Upper Egypt & Hot Climate Protocol (Qena / Sohag):" data-ar="☀️ بروتوكول الأجواء الحارة (قنا وسوهاج وصعيد مصر):">☀️ Upper Egypt & Hot Climate Protocol (Qena / Sohag):</strong>
+        <span data-en=" Operate Carbota during Dawn Patrol (5:00–7:30 AM) or Dusk when temperatures drop below 32°C to prevent Neem Oil leaf-burn and maximize stomatal CO2 absorption." data-ar=" يُنصح بتشغيل كاربوتا فجراً (5:00–7:30 صباحاً) أو عند الغروب عندما تنخفض الحرارة عن 32 درجة مئوية لمنع احتراق الأوراق بزيت النيم وزيادة امتصاص النبات لغاز CO2."> Operate Carbota during Dawn Patrol (5:00–7:30 AM) or Dusk when temperatures drop below 32°C to prevent Neem Oil leaf-burn and maximize stomatal CO2 absorption.</span>
+      </div>
+    </section>
+
+    <section id="future" class="tab-view">
+      <div class="sec-title"><h2 data-en="🚀 Engineering Roadmap & Future Upgrades" data-ar="🚀 خطة التطوير الهندسي والمستقبل">🚀 Engineering Roadmap & Future Upgrades</h2></div>
+      <div class="grid-3" style="text-align:start;">
+        <div class="future-card"><span class="phase-tag">Phase 1 • Current</span><h3 style="color:var(--green); margin-bottom:6px;" data-en="ESP32-CAM & Pneumatic Core" data-ar="النظام الهوائي والتحكم المباشر">ESP32-CAM & Pneumatic Core</h3><p style="color:var(--muted); font-size:0.9rem;" data-en="Regulated 2.0 Bar CO2 atomization, Wi-Fi live video stream, and servo nozzle control." data-ar="رش بالضغط المنظم 2.0 بار، بث فيديو مباشر عبر الواي فاي، وتحكم في زاوية الفوهة.">Regulated 2.0 Bar CO2 atomization, Wi-Fi live video stream, and servo nozzle control.</p></div>
+        <div class="future-card"><span class="phase-tag">Phase 2 • Next</span><h3 style="color:var(--green); margin-bottom:6px;" data-en="Edge-AI Computer Vision" data-ar="الذكاء الاصطناعي لكشف الآفات">Edge-AI Computer Vision</h3><p style="color:var(--muted); font-size:0.9rem;" data-en="Automated leaf disease detection using YOLOv8-Nano to trigger spot-spraying only on infected plants." data-ar="رصد أمراض الأوراق تلقائياً بالذكاء الاصطناعي لرش النباتات المصابة فقط وتوفير 55% من المبيد.">Automated leaf disease detection using YOLOv8-Nano to trigger spot-spraying only on infected plants.</p></div>
+        <div class="future-card"><span class="phase-tag">Phase 3 • Scale</span><h3 style="color:var(--green); margin-bottom:6px;" data-en="Solar Docking & Biogas CO2" data-ar="الشحن الشمسي والغاز الحيوي">Solar Docking & Biogas CO2</h3><p style="color:var(--muted); font-size:0.9rem;" data-en="Autonomous solar charging station and bio-fermentation CO2 capture for 100% off-grid farms." data-ar="محطة شحن شمسية ذاتية واستخلاص CO2 من المخلفات الزراعية لمزارع مستدامة بالكامل.">Autonomous solar charging station and bio-fermentation CO2 capture for 100% off-grid farms.</p></div>
+      </div>
+    </section>
+
+    <section id="remote" class="tab-view">
+      <div class="remote-header">
+        <h2 data-en="🎮 Carbota Live Telemetry & Remote Control" data-ar="🎮 لوحة التحكم عن بُعد والبث المباشر">🎮 Carbota Live Telemetry & Remote Control</h2>
+        <div id="statusBadge" class="badge standby"><span class="dot"></span><span id="statusText">Standby / Sim Ready</span></div>
+      </div>
+
+      <div class="remote-layout">
+        <div class="clean-card">
+          <div class="card-head">
+            <h3 data-en="📷 ESP32-CAM Feed" data-ar="📷 بث الكاميرا المباشر">📷 ESP32-CAM Feed</h3>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="nvToggleBtn" class="btn-soft" onclick="toggleNightVision(this)" data-en="🟢 Night Vision: OFF" data-ar="🟢 الرؤية الليلية: مغلق">🟢 Night Vision: OFF</button>
+              <button class="btn-soft" onclick="toggleRoverSim(true)" data-en="🎮 Launch Live 2D Simulation" data-ar="🎮 تشغيل المحاكاة الحية 2D">🎮 Launch Live 2D Simulation</button>
+            </div>
+          </div>
+
+          <div class="viewport">
+            <img id="liveVideo" alt="ESP32-CAM Stream"/>
+            <canvas id="roverSimCanvas"></canvas>
             <button id="simExitBtn" class="sim-exit-btn" onclick="toggleRoverSim(false)">✕ Exit Simulation</button>
             <div id="nvOverlay" class="nv-hud">
               <div class="gyro-box">
@@ -104,7 +265,7 @@
 
           <div class="console" id="consoleLog"></div>
         </div>
-        <!-- Right: Controls & Mix Calculator -->
+
         <div class="clean-card">
           <div class="mode-bar">
             <button id="tabManual" class="mode-btn active-box" onclick="switchMode('manual', this)" data-en="🕹️ Manual Drive" data-ar="🕹️ قيادة يدوية">🕹️ Manual Drive</button>
@@ -154,7 +315,6 @@
       </div>
     </section>
 
-    <!-- 8. POSTER QR -->
     <section id="poster-qr" class="tab-view">
       <div class="qr-wrapper">
         <div class="qr-white">
@@ -169,6 +329,6 @@
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
