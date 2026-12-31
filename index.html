@@ -438,8 +438,9 @@
 
     <section id="poster-qr" class="tab-view">
       <div class="qr-wrapper">
-                <div class="qr-white" id="qrcodeBox"></div>
-
+                 <div class="qr-white">
+          <img src="qr.png" alt="Carbota QR Code" width="200" height="200"/>
+        </div>
         </div>
         <div class="qr-text">
           <h2 data-en="📱 Scan to Control & Explore Carbota" data-ar="📱 امسح الكود لتجربة نظام كاربوتا">📱 Scan to Control & Explore Carbota</h2>
@@ -450,22 +451,8 @@
     </section>
   </main>
 
-  <script src="https://cloudflare.com"></script>
-  <script src="./app.js?v=4"></script>
-  <script>
-    window.addEventListener("load", () => {
-      const box = document.getElementById("qrcodeBox");
-      if (box && typeof QRCode !== "undefined") {
-        new QRCode(box, {
-          text: "https://github.io",
-          width: 200,
-          height: 200,
-          colorDark: "#059669",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.H
-        });
-      }
-    });
-  </script>
+   </main>
+
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
