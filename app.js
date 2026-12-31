@@ -273,10 +273,30 @@ function resetSupplies(b) {
   writeLog("CO2 & Tank Refilled.");
 }
 
-function emergencyStop() {
+function emergencyStop(btn) {
+  if (btn) flashActiveBox(btn);
+  
+  // 1. إرسال أمر إيقاف الحركة وإغلاق صمام الرش فوراً للهاردوير
   dispatchCommand("move?dir=stop");
-  writeLog("🛑 EMERGENCY STOP TRIGGERED!");
+  dispatchCommand("spray?ms=0");
+  
+  // 2. إذا كان الروبوت في الوضع الذاتي، أعده للوضع اليدوي فوراً
+  if (currentMode === "auto") {
+    switchMode("manual", document.getElementById("tabManual"));
+  }
+  
+  // 3. إزالة التحديد عن أي زر حركة نشط
+  document.querySelectorAll(".dir-btn").forEach(b => b.classList.remove("active-box"));
+  
+  // 4. إيقاف المحاكاة ثنائية الأبعاد إذا كانت تعمل
+  const canvas = document.getElementById("roverSimCanvas");
+  if (canvas && canvas.style.display === "block") {
+    toggleRoverSim(false);
+  }
+
+  writeLog("🛑 STOP: All motors, spray valves & auto-modes halted!");
 }
+
 
 function calcFormula() {
   const v = Math.max(10, parseFloat(document.getElementById("mixVol").value) || 300);
